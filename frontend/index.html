@@ -147,7 +147,7 @@ const dayLabel=s=>s===today()?'Hoy':s===addDays(today(),-1)?'Ayer':new Date(s+'T
 // [nombre, kcal, prot, carbos, grasa (cada 100 g), porción g, peso de 1 unidad g, nombre de la unidad, fuente]
 // AF = ArgenFoods (Tabla de composición de alimentos, Universidad Nacional de Luján). ~ = valor aproximado
 const LIQ=new Set(['Leche entera','Leche descremada','Café con leche','Gaseosa común','Cerveza','Vino tinto','Café frío (con leche y azúcar)','Café negro / espresso','Café con leche y azúcar','Cortado','Mate cocido con azúcar','Té con azúcar','Mate amargo','Jugo de naranja exprimido','Jugo en polvo con azúcar','Agua saborizada','Gaseosa light / zero','Licuado de banana con leche','Chocolatada','Bebida deportiva (tipo Gatorade)','Energizante','Fernet con cola','Bebida de soja','Agua','Yogur entero','Yogur descremado']);
-const ALIAS={'Gaseosa común':'coca cola sprite fanta pepsi seven up','Gaseosa light / zero':'zero light diet','Cerveza':'birra','Café frío (con leche y azúcar)':'iced coffee latte frio frappe','Café negro / espresso':'cafe solo expreso','Fernet con cola':'fernet','Bebida deportiva (tipo Gatorade)':'gatorade powerade isotonica','Energizante':'speed red bull monster','Mate amargo':'mate yerba','Proteína en polvo (whey)':'proteina whey batido','Pan francés':'pan flauta mignon tostada tostadas','Pan lactal':'pan de molde tostada tostadas','Dulce de leche':'ddl','Jugo en polvo con azúcar':'tang clight jugo','Licuado de banana con leche':'licuado batido banana'};
+const ALIAS={'Ensalada de frutas (sin azúcar)':'macedonia frutas fruta picada','Vacío / asado':'vacio asado parrilla','Pancho':'hot dog salchicha','Tostado de jamón y queso':'tostado sandwich','Sándwich de miga':'miga sandwich','Factura':'facturas bola de fraile vigilante','Bizcochuelo / torta simple':'torta bizcochuelo','Helado de crema':'helado','Cereales de desayuno (copos)':'cereal copos corn flakes','Tortilla de trigo (wrap)':'wrap tortilla rapidita','Manteca':'mantequilla','Ananá':'pina anana','Morrón':'pimiento morron','Choclo':'maiz choclo','Papas fritas de paquete':'papitas snack chips','Gaseosa común':'coca cola sprite fanta pepsi seven up','Gaseosa light / zero':'zero light diet','Cerveza':'birra','Café frío (con leche y azúcar)':'iced coffee latte frio frappe','Café negro / espresso':'cafe solo expreso','Fernet con cola':'fernet','Bebida deportiva (tipo Gatorade)':'gatorade powerade isotonica','Energizante':'speed red bull monster','Mate amargo':'mate yerba','Proteína en polvo (whey)':'proteina whey batido','Pan francés':'pan flauta mignon tostada tostadas','Pan lactal':'pan de molde tostada tostadas','Dulce de leche':'ddl','Jugo en polvo con azúcar':'tang clight jugo','Licuado de banana con leche':'licuado batido banana'};
 const FOODS=[
 ['Huevo duro o crudo',156,12,0.4,11.8,50,50,'unidad','AF'],['Huevo frito',196,16.3,0,14.5,50,50,'unidad','AF'],
 ['Arroz blanco hervido',82,1.4,19.1,0.1,200,0,'','AF'],['Tallarines frescos hervidos',98,4.1,16.9,1.5,250,0,'','AF'],
@@ -191,7 +191,30 @@ const FOODS=[
 ['Jugo de naranja exprimido',45,0.7,10.4,0.2,200,0,'','~'],['Jugo en polvo con azúcar',40,0,10,0,200,0,'','~'],['Agua saborizada',20,0,5,0,500,0,'','~'],
 ['Gaseosa light / zero',0.4,0,0.1,0,354,354,'lata','~'],['Licuado de banana con leche',80,3,13,2,300,0,'','~'],['Chocolatada',85,3,12,3,200,0,'','~'],
 ['Bebida deportiva (tipo Gatorade)',25,0,6,0,500,0,'','~'],['Energizante',45,0,11,0,250,250,'lata','~'],['Fernet con cola',75,0,8,0,300,0,'','~'],
-['Bebida de soja',40,3.3,2.5,1.8,200,0,'','~'],['Agua',0,0,0,0,500,0,'','~'],['Proteína vegetal en polvo',380,75,8,6,30,30,'scoop','~']
+['Bebida de soja',40,3.3,2.5,1.8,200,0,'','~'],['Agua',0,0,0,0,500,0,'','~'],['Proteína vegetal en polvo',380,75,8,6,30,30,'scoop','~'],
+['Ensalada de frutas (sin azúcar)',60,0.7,15,0.2,200,0,'','~'],['Ensalada de frutas con jugo y azúcar',85,0.6,21,0.2,200,0,'','~'],['Uvas',69,0.7,18,0.2,150,0,'','~'],['Sandía',30,0.6,7.6,0.2,300,0,'','~'],
+['Melón',34,0.8,8,0.2,200,0,'','~'],['Kiwi',61,1.1,15,0.5,75,75,'unidad','~'],['Ananá',50,0.5,13,0.1,150,0,'','~'],['Ciruela',46,0.7,11,0.3,65,65,'unidad','~'],
+['Arándanos',57,0.7,14,0.3,100,0,'','~'],['Mango',60,0.8,15,0.4,200,0,'','~'],['Pomelo',42,0.8,11,0.1,250,250,'unidad','~'],
+['Lechuga',15,1.4,2.9,0.2,50,0,'','~'],['Cebolla',17,0.8,3.5,0.1,100,0,'','AF'],['Morrón',26,1,6,0.3,100,0,'','~'],['Choclo',96,3.4,21,1.5,150,150,'unidad','~'],
+['Remolacha',43,1.6,10,0.2,100,0,'','~'],['Pepino',15,0.7,3.6,0.1,100,0,'','~'],['Champiñones',22,3,3,0.3,100,0,'','~'],['Berenjena',25,1,6,0.2,150,0,'','~'],
+['Zapallito',17,1.2,3.1,0.3,150,0,'','~'],['Coliflor',25,1.9,5,0.3,150,0,'','~'],
+['Flan con dulce de leche',180,4,30,5,120,120,'porción','~'],['Helado de crema',200,3.5,24,10,140,70,'bocha','~'],['Bizcochuelo / torta simple',350,6,55,12,80,80,'porción','~'],
+['Alfajor de maicena',430,5,65,17,50,50,'unidad','~'],['Alfajor de chocolate',450,5,60,21,55,55,'unidad','~'],['Galletitas dulces',480,6,68,20,30,8,'galletita','~'],
+['Factura',400,6,45,21,50,50,'unidad','~'],['Budín',380,5,52,17,80,80,'porción','~'],['Brownie',460,6,55,24,60,60,'unidad','~'],['Chocolate amargo',550,8,40,38,25,0,'','~'],
+['Turrón',420,7,60,17,25,25,'unidad','~'],['Arroz con leche',130,3.5,22,3,200,0,'','~'],['Cereales de desayuno (copos)',380,7,84,1,30,0,'','~'],
+['Yogur bebible',75,3,12,1.8,200,200,'vaso','~'],['Yogur griego',100,9,4,5,150,150,'pote','~'],
+['Manteca',717,0.9,0.1,81,10,10,'cdta','~'],['Queso rallado',390,33,3,28,10,10,'cda','~'],['Mayonesa',680,1,1,75,15,15,'cda','~'],['Ketchup',110,1.5,26,0.1,15,15,'cda','~'],
+['Azúcar',400,0,100,0,5,5,'cdta','~'],['Miel',304,0.3,82,0,20,20,'cda','~'],
+['Sopa de verduras',35,1.5,6,0.5,300,0,'','~'],['Guiso de lentejas',120,7,15,3.5,300,0,'','~'],['Carne al horno con papas',150,10,12,7,300,0,'','~'],
+['Pastel de papa',160,8,13,8.5,250,250,'porción','~'],['Milanesa napolitana',260,17,12,16,200,200,'unidad','~'],['Sándwich de milanesa',250,13,24,11,300,300,'unidad','~'],
+['Hamburguesa completa con pan',250,13,22,12,220,220,'unidad','~'],['Pancho',270,9,25,15,120,120,'unidad','~'],['Empanada de jamón y queso',300,11,28,16,75,75,'unidad','~'],
+['Empanada de pollo',260,11,27,12,75,75,'unidad','~'],['Tarta de verdura',220,7,18,13,150,150,'porción','~'],['Canelones con salsa',150,7,15,7,300,300,'porción','~'],
+['Lasaña',160,9,14,8,300,300,'porción','~'],['Fideos con salsa de tomate',140,4.5,25,2.5,300,0,'','~'],['Fideos con manteca y queso',190,6.5,28,6,300,0,'','~'],
+['Locro',130,7,12,6,350,0,'','~'],['Vacío / asado',280,24,0,20,200,0,'','~'],['Bondiola de cerdo',250,18,0,20,200,0,'','~'],['Salmón',208,20,0,13,150,0,'','~'],
+['Huevo revuelto',150,10,1.5,11,100,0,'','~'],['Tostado de jamón y queso',290,14,28,13,150,150,'unidad','~'],['Sándwich de miga',250,9,25,12,50,50,'unidad','~'],
+['Ensalada César',150,7,6,11,250,0,'','~'],['Ensalada rusa',140,2.5,10,10,150,0,'','~'],['Ensalada de tomate y cebolla',30,1,6,0.2,150,0,'','~'],
+['Tortilla de trigo (wrap)',300,8,50,7,40,40,'unidad','~'],['Fainá',220,8,25,10,100,100,'porción','~'],['Papas fritas de paquete',536,7,53,34,30,0,'','~'],
+['Galletas de arroz',390,8,82,3,9,9,'unidad','~'],['Chipá',330,9,35,17,25,25,'unidad','~'],['Medialuna de grasa',420,7,46,23,40,40,'unidad','~']
 ].map(a=>({name:a[0],kcal:a[1],p:a[2],c:a[3],f:a[4],g:100,por:a[5],uw:a[6],ul:a[7],src:a[8],liq:LIQ.has(a[0])}));
 
 const S={profile:null,days:{},cur:today(),gcur:today(),plan:null,tab:'hoy',mode:'local',review:[],busy:false,q:'',lastDel:null};
@@ -325,8 +348,9 @@ function vHoy(){
 }
 
 function listHTML(){
-  const q=S.q.trim().toLowerCase();
-  const list=[...(S.profile.freq||[]).map((x,i)=>({...x,src:'f',i})),...FOODS.map((x,i)=>({...x,i}))].filter(x=>!q||x.name.toLowerCase().includes(q));
+  const STOP=['de','con','y','sin','el','la','los','las','un','una','al'],qw=normT(S.q).split(/[^a-z0-9]+/).filter(w=>w&&!STOP.includes(w)).map(w=>w.length>4?w.replace(/(es|s)$/,''):w);
+  const list=[...(S.profile.freq||[]).map((x,i)=>({...x,src:'f',i})),...FOODS.map((x,i)=>({...x,i}))].filter(x=>{if(!qw.length)return true;const t=normT(x.name+' '+(ALIAS[x.name]||''));return qw.every(w=>t.includes(w))});
+  if(!list.length&&S.q.trim())return `<div style="padding:12px 0"><p class="mut">No encontré "${esc(S.q.trim())}".</p><div class="row" style="margin-top:10px"><button class="btn" data-act="tomanual">Cargarlo a mano</button><button class="btn pri" data-act="tojoin">Armarlo con ingredientes</button></div><p class="small" style="margin-top:8px">Armarlo: buscá cada ingrediente (por ejemplo banana, manzana, naranja), agregalos y guardalos juntos como un solo plato.</p></div>`;
   return list.length?list.map(x=>`<button class="li" data-act="pick" data-src="${x.src==='f'?'f':'q'}" data-i="${x.i}"><span>${esc(x.name)} ${x.src==='f'?'<span class="pill">frecuente</span>':x.src==='AF'?'<span class="pill">ArgenFoods</span>':''}${x.uw&&x.src!=='f'?`<br><span class="small">1 ${esc(x.ul)} ≈ ${nf(x.uw)} g</span>`:''}</span><span class="small nw">${x.src==='f'?nf(x.kcal)+' kcal':nf(x.kcal)+(x.liq?' /100 ml':' /100 g')}</span></button>`).join(''):'<p class="mut" style="padding:10px 0">Sin resultados.</p>';
 }
 const CHAIN='<svg class="chain" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
@@ -346,11 +370,13 @@ function vAdd(){
   <div class="card lockcard"><div class="top"><h2 style="margin:0">Con IA</h2><span class="soon lockedtag">${LOCK} Bloqueado · Próximamente</span></div>
    <div class="lockwrap" style="margin-top:12px"><div class="choices locked"><div class="choice"><strong>Foto del plato</strong><span class="small">Estima cada alimento</span></div><div class="choice"><strong>Foto de etiqueta</strong><span class="small">Lee la tabla nutricional</span></div></div>${chainBand()}</div>
    <p class="small" style="margin-top:10px">Por ahora la carga es gratis y sin IA: usá la búsqueda, tus frecuentes o la carga manual, que calcula sola con la lista de alimentos.</p></div>
+  ${S.joinName&&!S.review.length?`<div class="card warn"><b>Armando: ${esc(S.joinName)}</b><p class="small" style="margin-top:6px">Buscá cada ingrediente abajo y tocalo para sumarlo. Después ajustás las cantidades y lo guardás junto.</p><button class="btn" data-act="joincancel" style="margin-top:10px">Cancelar</button></div>`:''}
   ${S.review.length?`<div class="card" id="review"><h2>Revisar y guardar</h2>${S.review.map((r,i)=>{const v=scale(r);return `<div class="rv"><div class="rvg"><input value="${esc(r.name)}" data-rn="${i}" aria-label="Nombre"><button class="del" data-act="rdel" data-i="${i}" aria-label="Quitar">×</button></div>
    <div class="rvq"><input value="${r.qty}" inputmode="decimal" data-rq="${i}" id="rq${i}" aria-label="Cantidad"><select data-ru="${i}" aria-label="Unidad">${r.uw?`<option value="u" ${r.unit==='u'?'selected':''}>${esc(r.ul||'unidad')}${r.hideG?'':` (${nf(r.uw)} ${r.liq?'ml':'g'})`}</option>`:''}${r.hideG?'':(r.liq?['ml','vaso','taza','tacita','lata','botella','l']:['g','kg','cda','cdta']).map(u=>`<option value="${u}" ${r.unit===u?'selected':''}>${u==='g'?'gramos':u==='kg'?'kilos':CONTL[u]}</option>`).join('')}</select></div>
    <p class="small" id="rv${i}" style="margin-top:6px">${r.hideG?vals(v,0).replace(/^0 g · /,''):vals(v,gOf(r),r.liq)}</p></div>`}).join('')}
    ${S.reviewNote?`<p class="small" style="margin:6px 0">${esc(S.reviewNote)}</p>`:''}
-   <label class="row small" style="margin:10px 0"><input type="checkbox" id="tofreq" style="width:20px;min-height:20px"> Guardar también en frecuentes</label>
+   ${S.review.length>1||S.joinName?`<label class="f" style="margin:12px 0 4px">Guardar todo junto como un plato (opcional)<input id="rjoin" value="${esc(S.joinName||'')}" placeholder="Ej: Ensalada de frutas"></label><p class="small">Si le ponés nombre, se guarda como una sola comida con el total.</p>`:''}
+   <label class="row small" style="margin:10px 0"><input type="checkbox" id="tofreq" ${S.joinName?'checked':''} style="width:20px;min-height:20px"> Guardar también en frecuentes</label>
    <div class="row"><button class="btn pri" data-act="rsave" style="flex:1">Guardar</button><button class="btn" data-act="rclear">Descartar</button></div></div>`:''}
   <div class="card"><h2>Buscar</h2><input id="q" placeholder="Buscar en frecuentes y lista rápida" value="${esc(S.q)}">
    <div class="list" id="lst">${listHTML()}</div>
@@ -863,6 +889,9 @@ document.addEventListener('click',e=>{
   else if(a==='register')auth('register');
   else if(a==='logout'){logout(false);toast('Sesión cerrada. Tus datos siguen en este celular.')}
   else if(a==='syncnow'){pullMerge()}
+  else if(a==='tomanual'){const nm=S.q.trim(),f=$('[data-form="manual"]');if(f){f.querySelector('input[name="name"]').value=nm;const det=f.querySelector('details');if(det)det.open=true;f.scrollIntoView({behavior:'smooth',block:'start'});toast('Si no sabés los datos, poné la cantidad y probá con otro nombre parecido.')}}
+  else if(a==='joincancel'){S.joinName='';render()}
+  else if(a==='tojoin'){S.joinName=S.q.trim().replace(/^./,c=>c.toUpperCase());S.q='';render();toast('Ahora buscá cada ingrediente y tocalo para agregarlo.');const q=$('#q');if(q)q.focus()}
   else if(a==='impj'){let j;try{j=JSON.parse(($('#impj')||{}).value||'')}catch(e){toast('Eso no es un JSON válido.');return}
     if(!j||typeof j!=='object'){toast('Formato no reconocido.');return}let n=0;
     if(j.profile&&typeof j.profile==='object'&&!S.profile){S.profile=j.profile;saveProfile();n++}else if(j.profile&&S.profile){const fr=[...(S.profile.freq||[])];(j.profile.freq||[]).forEach(x=>{if(x&&x.name&&!fr.some(y=>y.name===x.name))fr.push(x)});S.profile.freq=fr.slice(0,30);
@@ -892,9 +921,12 @@ document.addEventListener('click',e=>{
   else if(a==='gsdel'){gymOf(S.gcur).ex[i].sets.splice(+b.dataset.k,1);saveDay(S.gcur);render()}
   else if(a==='gcopy'){const src=S.days[$('#gcopy').value];if(!src)return;const G=gymOf(S.gcur);src.gym.ex.forEach(e=>G.ex.push({...e,sets:e.sets.map(s=>({...s}))}));if(!G.title)G.title=src.gym.title||'';saveDay(S.gcur);render();toast('Entrenamiento copiado')}
   else if(a==='rdel'){S.review.splice(i,1);render()}
-  else if(a==='rclear'){S.review=[];S.reviewNote='';render()}
+  else if(a==='rclear'){S.review=[];S.reviewNote='';S.joinName='';render()}
   else if(a==='rsave'){
-    const d=getDay(S.cur),tofreq=$('#tofreq')&&$('#tofreq').checked;
+    const d=getDay(S.cur),tofreq=$('#tofreq')&&$('#tofreq').checked,jn=(($('#rjoin')||{}).value||'').trim().slice(0,80);
+    if(jn&&S.review.length){const tot={kcal:0,p:0,c:0,f:0,g:0};S.review.forEach(r=>{const v=scale(r);tot.kcal+=v.kcal;tot.p+=v.p;tot.c+=v.c;tot.f+=v.f;tot.g+=gOf(r)});
+      S.review=[mkRev(jn,{g:Math.round(tot.g)||1,kcal:Math.round(tot.kcal),p:num(tot.p),c:num(tot.c),f:num(tot.f)},Math.round(tot.g)||1,'porción','u',1)]}
+    S.joinName='';
     S.review.forEach(r=>{const v=scale(r),it={name:r.name.trim()||'Comida',g:num(gOf(r)),qty:r.qty,unit:r.unit,ul:r.ul,uw:r.uw,liq:!!r.liq,hideG:!!r.hideG,kcal:Math.round(v.kcal),p:num(v.p),c:num(v.c),f:num(v.f),t:Date.now()};d.items.push(it);
       if(tofreq){const fr=S.profile.freq=(S.profile.freq||[]).filter(x=>x.name!==it.name);fr.unshift({name:it.name,g:it.g,qty:it.qty,unit:it.unit,ul:it.ul,uw:it.uw,liq:it.liq,hideG:it.hideG,kcal:it.kcal,p:it.p,c:it.c,f:it.f});fr.length=Math.min(fr.length,30)}});
     const n=S.review.length;S.review=[];S.reviewNote='';S.hint='';saveDay(S.cur);if(tofreq)saveProfile();S.tab='hoy';render();scrollTo(0,0);toast(n===1?'Comida guardada':n+' comidas guardadas');
