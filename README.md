@@ -58,6 +58,10 @@ Podés reutilizar la base de la app de gastos: copiá el mismo **connection stri
 
 ## Paso 3 — Publicar el backend (Render, gratis)
 
+**Forma rápida (con el blueprint `render.yaml`):** abrí https://render.com/deploy?repo=https://github.com/Pallas1997/gymbro, pegá el connection string de Neon en `DATABASE_URL` y tocá **Apply**. Render crea el servicio `gymbro-api`, inventa solo el `JWT_SECRET` y ya deja puesto `FRONTEND_ORIGIN`.
+
+**Forma manual:**
+
 1. En https://render.com tocá **New → Web Service** y elegí el repo `gymbro`.
 2. Completá:
    - **Root Directory:** `backend`

@@ -1,0 +1,19 @@
+# Blueprint de Render: crea el backend con un clic (New → Blueprint, o el botón del README).
+services:
+  - type: web
+    name: gymbro-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false # Render te la pide al crear el servicio: pegá el connection string de Neon
+      - key: JWT_SECRET
+        generateValue: true # Render inventa una clave segura sola
+      - key: FRONTEND_ORIGIN
+        value: https://pallas1997.github.io
+      - key: NODE_VERSION
+        value: "20"
