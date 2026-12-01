@@ -375,7 +375,7 @@ function vAdd(){
    <div class="rvq"><input value="${r.qty}" inputmode="decimal" data-rq="${i}" id="rq${i}" aria-label="Cantidad"><select data-ru="${i}" aria-label="Unidad">${r.uw?`<option value="u" ${r.unit==='u'?'selected':''}>${esc(r.ul||'unidad')}${r.hideG?'':` (${nf(r.uw)} ${r.liq?'ml':'g'})`}</option>`:''}${r.hideG?'':(r.liq?['ml','vaso','taza','tacita','lata','botella','l']:['g','kg','cda','cdta']).map(u=>`<option value="${u}" ${r.unit===u?'selected':''}>${u==='g'?'gramos':u==='kg'?'kilos':CONTL[u]}</option>`).join('')}</select></div>
    <p class="small" id="rv${i}" style="margin-top:6px">${r.hideG?vals(v,0).replace(/^0 g · /,''):vals(v,gOf(r),r.liq)}</p></div>`}).join('')}
    ${S.reviewNote?`<p class="small" style="margin:6px 0">${esc(S.reviewNote)}</p>`:''}
-   ${S.review.length>1||S.joinName?`<label class="f" style="margin:12px 0 4px">Guardar todo junto como un plato (opcional)<input id="rjoin" value="${esc(S.joinName||'')}" placeholder="Ej: Ensalada de frutas"></label><p class="small">Si le ponés nombre, se guarda como una sola comida con el total.</p>`:''}
+   ${S.review.length>1||S.joinName?`<label class="f" style="margin:12px 0 4px">Guardar todo junto como un plato (opcional)<input id="rjoin" value="${esc(S.joinName||'')}" placeholder="Ej: Ensalada de frutas"></label><label class="f" style="margin:8px 0 4px">¿En cuántas porciones se divide?<input id="rjoinp" inputmode="numeric" value="1"></label><p class="small">Cargá los ingredientes del plato entero. Si le ponés nombre, se guarda como un plato y en tu día se suma 1 porción (después la podés cambiar desde frecuentes, por ejemplo a 2 porciones).</p>`:''}
    <label class="row small" style="margin:10px 0"><input type="checkbox" id="tofreq" ${S.joinName?'checked':''} style="width:20px;min-height:20px"> Guardar también en frecuentes</label>
    <div class="row"><button class="btn pri" data-act="rsave" style="flex:1">Guardar</button><button class="btn" data-act="rclear">Descartar</button></div></div>`:''}
   <div class="card"><h2>Buscar</h2><input id="q" placeholder="Buscar en frecuentes y lista rápida" value="${esc(S.q)}">
@@ -925,7 +925,8 @@ document.addEventListener('click',e=>{
   else if(a==='rsave'){
     const d=getDay(S.cur),tofreq=$('#tofreq')&&$('#tofreq').checked,jn=(($('#rjoin')||{}).value||'').trim().slice(0,80);
     if(jn&&S.review.length){const tot={kcal:0,p:0,c:0,f:0,g:0};S.review.forEach(r=>{const v=scale(r);tot.kcal+=v.kcal;tot.p+=v.p;tot.c+=v.c;tot.f+=v.f;tot.g+=gOf(r)});
-      S.review=[mkRev(jn,{g:Math.round(tot.g)||1,kcal:Math.round(tot.kcal),p:num(tot.p),c:num(tot.c),f:num(tot.f)},Math.round(tot.g)||1,'porción','u',1)]}
+      const np=Math.max(1,Math.min(50,Math.round(num(($('#rjoinp')||{}).value)||1))),pg=Math.round(tot.g/np)||1;
+      S.review=[mkRev(np>1?jn+' (1/'+np+')':jn,{g:pg,kcal:Math.round(tot.kcal/np),p:num(tot.p/np),c:num(tot.c/np),f:num(tot.f/np)},pg,'porción','u',1)]}
     S.joinName='';
     S.review.forEach(r=>{const v=scale(r),it={name:r.name.trim()||'Comida',g:num(gOf(r)),qty:r.qty,unit:r.unit,ul:r.ul,uw:r.uw,liq:!!r.liq,hideG:!!r.hideG,kcal:Math.round(v.kcal),p:num(v.p),c:num(v.c),f:num(v.f),t:Date.now()};d.items.push(it);
       if(tofreq){const fr=S.profile.freq=(S.profile.freq||[]).filter(x=>x.name!==it.name);fr.unshift({name:it.name,g:it.g,qty:it.qty,unit:it.unit,ul:it.ul,uw:it.uw,liq:it.liq,hideG:it.hideG,kcal:it.kcal,p:it.p,c:it.c,f:it.f});fr.length=Math.min(fr.length,30)}});
