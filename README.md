@@ -72,7 +72,7 @@ Podés reutilizar la base de la app de gastos: copiá el mismo **connection stri
    - `DATABASE_URL` → el connection string de Neon
    - `JWT_SECRET` → una frase larga e inventada, **distinta** a la de gastos
    - `FRONTEND_ORIGIN` → `https://TU_USUARIO.github.io`
-4. Creá el servicio. Vas a tener una URL tipo `https://gymbro-api.onrender.com`. Probala agregando `/health` al final: tiene que responder `{"ok":true}`.
+4. Creá el servicio. Vas a tener una URL tipo `https://gymbro-api-niuz.onrender.com`. Probala agregando `/health` al final: tiene que responder `{"ok":true}`.
 
 > El plan gratis de Render "duerme" el servidor después de 15 minutos sin uso; la primera llamada tarda unos 50 segundos en despertarlo. La app no se traba: sigue funcionando con los datos del celular y sincroniza cuando el servidor responde.
 
@@ -80,7 +80,7 @@ Podés reutilizar la base de la app de gastos: copiá el mismo **connection stri
 
 1. En el repo abrí `frontend/js/config.js` y poné la URL de Render:
    ```js
-   window.API_URL = 'https://gymbro-api.onrender.com';
+   window.API_URL = 'https://gymbro-api-niuz.onrender.com';
    ```
 2. En el repo andá a **Settings → Pages** y en **Source** elegí **GitHub Actions**.
 3. Cada vez que subas cambios a `main`, el workflow publica la carpeta `frontend/`. La app queda en `https://TU_USUARIO.github.io/gymbro/`.
